@@ -1,0 +1,11 @@
+{
+  "source": "bench_infer128.json",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "valid": true,
+  "X_gpu_img_s": 1678.9126555759315,
+  "batch": 128,
+  "p50_ms": 19.40420000028098,
+  "p95_ms": 20.79570000023523,
+  "T_cold_s": 0.3926181999995606,
+  "time": 1796118158.0599282
+}

@@ -1,0 +1,68 @@
+app:
+  name: Chatbot hỗ trợ khách hàng có truy xuất FAQ
+  one_line: Tra cứu chính sách và trả lời có nguồn; chuyển nhân viên khi thiếu căn
+    cứ.
+load:
+  peak_rps: 2
+  peak_to_avg: 5
+  slo_p95_ms: 10000
+  assumption_why: 'Giả định thiết kế: 100 người dùng × 1 lượt/50 giây ở peak, tăng
+    100 lần từ một người; trung bình 0.4 rps. Chưa load-test chatbot.'
+tiers:
+- name: support-api
+  kind: Deployment
+  bound: io
+  load_share: 1.0
+  per_replica_rps: 2.0
+  target_util: 0.7
+  replicas_peak: 2
+  replicas_min: 2
+  latency_s: 0.2
+  in_flight: 0.4
+  cold_start_s: 5
+  scale_signal: cpu
+  gpu:
+    type: none
+    per_replica: 0
+    sharing: none
+- name: support-llm
+  kind: Deployment
+  bound: gpu
+  load_share: 1.0
+  per_replica_rps: 0.5
+  target_util: 0.7
+  replicas_peak: 6
+  replicas_min: 2
+  latency_s: 8
+  in_flight: 16
+  cold_start_s: 60
+  scale_signal: queue_depth
+  gpu:
+    type: RTX 3050 6GB class
+    per_replica: 1
+    sharing: dedicated
+evidence:
+  from_s1:
+    X_gpu_img_s: 1678.9126555759315
+    T_cold_s: 0.3926181999995606
+  from_s2:
+    queue_policy_p95_wait_s: 2
+    cpu_policy_p95_wait_s: 189
+cost:
+  gpu_hour_usd: 0.3
+  gpu_hours_per_day_min: 48
+  gpu_hours_per_day_peak: 144
+  usd_per_1k_requests: 0.6597222222222222
+failure_modes:
+- what: Prompt quá dài gây tràn context/KV cache
+  detect: Đếm input token trước gọi model; theo dõi OOM và KV utilization
+  respond: Giới hạn input1920/output128; rút gọn history và chặn quá tải
+- what: FAQ truy xuất sai phiên bản chính sách
+  detect: Kiểm document version, citation coverage, review mẫu câu trả lời
+  respond: Chỉ index bản đã duyệt; invalidation cache và chuyển nhân viên
+- what: GPU pod mới chưa load model trong burst
+  detect: Ready thấp, queue age và TTFT tăng
+  respond: Giữ 2 warm replicas; prewarm 10 phút; admission control và retry có jitter
+- what: Khách hàng bị lộ thông tin qua retrieval
+  detect: Audit kiểm tenant và kiểm thử truy cập chéo
+  respond: Lọc tenant ở truy vấn, không log PII, fail closed khi thiếu quyền
