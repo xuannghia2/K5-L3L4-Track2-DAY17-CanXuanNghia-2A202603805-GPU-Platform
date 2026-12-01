@@ -1,0 +1,6 @@
+# AI-assisted predictions recorded before any matrix measurement.
+# These are hypotheses, not measured results.
+n_workers: 8
+w1_route_cost: {threads: 0.9, processes: 3.0, async: 1.0, why: "Python arithmetic holds the GIL; processes can use cores but spawn overhead limits short tasks; async does not yield CPU work."}
+w2_checksum: {threads: 3.5, processes: 2.5, async: 1.0, why: "SHA256 releases the GIL for large blocks; threads avoid process startup while async CPU calls remain sequential."}
+w3_remote_call: {threads: 6.0, processes: 3.0, async: 7.0, why: "Network waits overlap with eight concurrent calls; process startup costs more than threads or async sockets."}
