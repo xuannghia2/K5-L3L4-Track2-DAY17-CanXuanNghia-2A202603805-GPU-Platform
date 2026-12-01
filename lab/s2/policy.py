@@ -65,8 +65,10 @@ def policy_queue(obs: Obs, mem: dict) -> int:
     else:
         t, waiting = previous
         elapsed = max(1.0, obs.t - t)
-        # Change in backlog plus observed departures estimates incoming work.
-        arrival_rate = max(0.0, (obs.waiting - waiting) / elapsed + obs.running)
+        # A nonempty queue keeps ready workers busy. Infer departures from
+        # capacity, not running (in-flight count, not a throughput metric).
+        departures = obs.ready * obs.capacity if waiting or obs.waiting else 0.0
+        arrival_rate = max(0.0, (obs.waiting - waiting) / elapsed + departures)
     mem["previous"] = (obs.t, obs.waiting)
     rate = 0.5 * arrival_rate + 0.5 * mem.get("rate", arrival_rate)
     mem["rate"] = rate
