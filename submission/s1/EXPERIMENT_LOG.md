@@ -13,3 +13,7 @@ Parent sync_less. Data preprocessing dùng PIL/ToTensor trên CPU. Thử duy nh�
 ## amp — ghi trước sửa/đo (2026-12-01T09:39:06.536449+00:00)
 
 Quay về parent sync_less (bỏ riêng thử nghiệm workers2), rồi đổi một chiến lược: mixed precision CUDA cho train/infer. Baseline FP32 compute chiếm phần lớn; RTX3050 có tensor cores, AMP có thể giảm compute. GradScaler giữ gradient nhỏ; benchmark sẽ kiểm prediction agreement và loss thay vì giả định đúng.
+
+## infer128 — ghi trước sửa/đo (2026-12-01T09:40:05.666055+00:00)
+
+Parent amp. Inference batch16 có nhiều kernel launch nhỏ; tăng riêng INFER_BATCH lên128 để tăng GPU utilization. Train batch và optimizer giữ nguyên. Giả thuyết throughput tăng nhưng p95 mỗi batch và VRAM có thể tăng; cần kiểm agreement và cold của lượt này.
