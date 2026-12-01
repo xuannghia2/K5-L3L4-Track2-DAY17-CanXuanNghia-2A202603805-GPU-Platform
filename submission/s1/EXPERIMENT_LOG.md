@@ -17,3 +17,7 @@ Quay về parent sync_less (bỏ riêng thử nghiệm workers2), rồi đổi m
 ## infer128 — ghi trước sửa/đo (2026-12-01T09:40:05.666055+00:00)
 
 Parent amp. Inference batch16 có nhiều kernel launch nhỏ; tăng riêng INFER_BATCH lên128 để tăng GPU utilization. Train batch và optimizer giữ nguyên. Giả thuyết throughput tăng nhưng p95 mỗi batch và VRAM có thể tăng; cần kiểm agreement và cold của lượt này.
+
+## channels_last — ghi trước sửa/đo (2026-12-01T09:41:01.919983+00:00)
+
+Parent infer128. Thử duy nhất memory format channels_last cho model và tensor vào GPU, giữ AMP/batch như cũ. Giả thuyết convolution FP16 tận dụng layout tốt hơn; chi phí đổi layout có thể triệt tiêu lợi ích trên ảnh64x64. Giữ lượt này kể cả không nhanh hơn.
