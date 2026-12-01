@@ -10,7 +10,7 @@
 - Lớp: L3L4.
 - Track: Track 2.
 - Buổi học: DAY17.
-- Ngày học theo lịch LMS (ngày/tháng/năm): chưa được cung cấp.
+- Ngày học theo lịch LMS: 01/12/2026.
 - Repo: https://github.com/xuannghia2/K5-L3L4-Track2-Day17-CanXuanNghia-2A202603805-GPU-Platform
 - S1/S2 chạy cùng máy Windows11, RTX3050 6GB, Python3.12.16, torch2.11.0+cu128.
 - Nguồn số đo:S1 GPU thật local, S2 phép đo CPU/IO và mô phỏng của harness. Không dùng fixture S1, không sửa raw JSON.
