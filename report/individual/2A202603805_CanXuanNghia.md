@@ -1,11 +1,16 @@
-# Báo cáo Lab17 — Cấn Xuân Nghĩa — 2A202603805
+# Báo cáo DAY17 — Cấn Xuân Nghĩa — 2A202603805
 
 **Bản thực hành có AI hỗ trợ làm code, chạy lệnh và soạn phân tích/thiết kế theo yêu cầu của người dùng. Không mô tả đây là phần tự viết hoặc đã được học viên tự kiểm chứng. RULES.md giới hạn việc dùng AI; cần trao đổi với TA và tự thực hiện/giải thích trước khi dùng làm bài nộp cá nhân.**
 
 ## 1. Thông tin và môi trường
 
-- Họ tên: Cấn Xuân Nghĩa; MSSV:2A202603805; lớp:L3, Track2 (cần học viên xác nhận).
-- Email và ngày học chính thức theo LMS: chưa được cung cấp; ngày thao tác máy không thay thế lịch lớp.
+- Họ và tên: Cấn Xuân Nghĩa.
+- MSSV: 2A202603805.
+- Email: cannghia.xn@gmail.com.
+- Lớp: L3L4.
+- Track: Track 2.
+- Buổi học: DAY17.
+- Ngày học theo lịch LMS (ngày/tháng/năm): chưa được cung cấp.
 - Repo: https://github.com/xuannghia2/K5-L3L4-Track2-Day17-CanXuanNghia-2A202603805-GPU-Platform
 - S1/S2 chạy cùng máy Windows11, RTX3050 6GB, Python3.12.16, torch2.11.0+cu128.
 - Nguồn số đo:S1 GPU thật local, S2 phép đo CPU/IO và mô phỏng của harness. Không dùng fixture S1, không sửa raw JSON.
