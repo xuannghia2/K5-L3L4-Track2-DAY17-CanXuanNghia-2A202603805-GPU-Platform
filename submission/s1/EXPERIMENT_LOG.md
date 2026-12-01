@@ -21,3 +21,7 @@ Parent amp. Inference batch16 có nhiều kernel launch nhỏ; tăng riêng INFE
 ## channels_last — ghi trước sửa/đo (2026-12-01T09:41:01.919983+00:00)
 
 Parent infer128. Thử duy nhất memory format channels_last cho model và tensor vào GPU, giữ AMP/batch như cũ. Giả thuyết convolution FP16 tận dụng layout tốt hơn; chi phí đổi layout có thể triệt tiêu lợi ích trên ảnh64x64. Giữ lượt này kể cả không nhanh hơn.
+
+## Chọn cấu hình cuối
+
+Chọn infer128 từ commit 5f62cd1c43b20c78edaf8848936f9a3b5b99aa00, inference 1678.9127img/s, agreement 1.0000; cao nhất trong các lượt hợp lệ và đạt loss guard. Khôi phục đúng source SHA trong JSON; không sửa raw kết quả.
